@@ -1,0 +1,34 @@
+Coin sistem.
+
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+
+    -- Create leaderstats
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    -- Create Coins
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
+
+end)
+
+-- Function to reward coins
+local function GiveCoins(player, amount)
+
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if not leaderstats then return end
+
+    local coins = leaderstats:FindFirstChild("Coins")
+    if not coins then return end
+
+    coins.Value += amount
+
+end
+
+-- Make function accessible to other server scripts
+_G.GiveCoins = GiveCoins
